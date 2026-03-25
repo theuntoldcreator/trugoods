@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    @apply bg-white text-gray-900 antialiased overflow-x-hidden;
+  }
+  
+  .font-serif-display {
+    font-family: 'DM Serif Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .product-card {
+    @apply bg-white rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .category-card {
+    @apply relative rounded-2xl overflow-hidden cursor-pointer;
+  }
+
+  .category-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+    transition: background 0.3s;
+  }
+
+  .category-card:hover::after {
+    background: rgba(0,0,0,0.3);
+  }
+
+  .trust-badge {
+    @apply flex flex-col items-center text-center p-6 rounded-2xl border border-gray-100 hover:shadow-lg transition-all;
+  }
+
+  .nav-link {
+    @apply text-gray-600 text-sm font-medium hover:text-gray-900 transition-colors;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c4c4c4;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Star rating */
+.star-filled {
+  color: #fbbf24;
+}
+.star-empty {
+  color: #d1d5db;
+}
