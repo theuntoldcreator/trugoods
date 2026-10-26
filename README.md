@@ -1,16 +1,54 @@
-# React + Vite
+# TruGoods
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page React storefront for TruGoods, a seller of mobile accessories: wired earbuds, charging cables, adapters, and a complete retail display bundle. The whole shop — hero, category cards, product catalog with filters, cart slide-over, and testimonials — lives in `src/App.jsx`.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Catalog: six products defined in `src/App.jsx`, including Premium Wired Earbuds ($7.00), 5ft Lightning and USB-C cables ($3.00 each), Dual-USB car and house adapters ($3.00 each), and a Complete Retail Display ($585.00, marked down from $760.00).
+- Filters: All, Audio, Accessories, and Retail Bundles.
+- Cart: a slide-over cart with add, remove, and quantity controls, a running subtotal, and a cart-count badge.
+- Sections: hero, category cards, a scrolling offers marquee, top-selling products, a "why choose us" section, the full catalog, testimonials, and a footer.
+- Checkout is a demo only: clicking checkout shows a thank-you alert with the total and clears the cart. There is no backend and no real payment processing in this repo.
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 18 and Vite 5 (package name `trugoods-react` in `package.json`)
+- Tailwind CSS with PostCSS and Autoprefixer for styling
+- GSAP (`gsap` and `@gsap/react`) and Lucide React for icons
+- Product images live under `public/` and are referenced as `/images/...`
 
-## Expanding the ESLint configuration
+## How to run
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Build for production and preview the build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project structure
+
+```
+index.html              # Entry page
+vite.config.js          # Vite configuration
+tailwind.config.js      # Tailwind configuration
+postcss.config.js       # PostCSS configuration
+eslint.config.js        # ESLint configuration
+package.json            # Scripts and dependencies (trugoods-react)
+src/
+  main.jsx              # App entry point
+  App.jsx               # The entire storefront: catalog, filters, cart, sections
+  App.css, index.css    # Styles
+  assets/               # Assets
+  components/           # Components directory
+public/                 # Public files, including product images
+script.js, styles.css  # Root-level script and stylesheet files
+trucandy/               # Additional directory in the repo
+earpods-bg1.mp4         # Background video file
+Gemini_Generated_Image_*.png  # Generated product images
+```
